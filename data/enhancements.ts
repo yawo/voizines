@@ -6,11 +6,13 @@ export type Place = {
   tags: string[];
   recommendedBy: string;
   note: string;
+  coordinates?: { latitude: number; longitude: number };
 };
 
 export const places: Place[] = [
   {
     id: 'cafe-tilleuls',
+    coordinates: { latitude: 48.8566, longitude: 2.3522 },
     name: 'Café des Tilleuls',
     category: 'Café',
     distanceBand: 'à 6 min',
@@ -20,6 +22,7 @@ export const places: Place[] = [
   },
   {
     id: 'parc',
+    coordinates: { latitude: 48.858, longitude: 2.354 },
     name: 'Parc de la médiathèque',
     category: 'Parc',
     distanceBand: 'à 9 min',
@@ -29,6 +32,7 @@ export const places: Place[] = [
   },
   {
     id: 'mediatheque',
+    coordinates: { latitude: 48.8552, longitude: 2.3505 },
     name: 'Médiathèque, bébés lecteurs',
     category: 'Sortie bébé',
     distanceBand: 'à 7 min',
@@ -38,6 +42,7 @@ export const places: Place[] = [
   },
   {
     id: 'pharmacie',
+    coordinates: { latitude: 48.8571, longitude: 2.351 },
     name: 'Pharmacie du Centre',
     category: 'Pratique',
     distanceBand: 'à 5 min',

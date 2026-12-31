@@ -12,6 +12,8 @@ import {
 import { ToggleRow } from '../components/enhancements';
 import { colors } from '../constants/theme';
 import { useAuth } from '../lib/auth';
+import { enablePushNotifications } from '../lib/notifications';
+import { PrimaryButton } from '../components/ui';
 
 export default function Reglages() {
   const router = useRouter();
@@ -44,6 +46,16 @@ export default function Reglages() {
           description="Quand une voisine s’en occupe"
           value={helpAnswer}
           onChange={setHelpAnswer}
+        />
+        <PrimaryButton
+          label="Activer les notifications sur ce téléphone"
+          onPress={async () => {
+            if (!user) return;
+            try {
+              const r = await enablePushNotifications(user.id);
+              Alert.alert('Notifications', r === 'enabled' ? 'Activées. Maximum deux par semaine, jamais la nuit.' : r === 'web' ? 'Sur le web, installe l\'application Android pour les recevoir.' : 'Permission refusée, tu peux l\'activer dans les réglages du téléphone.');
+            } catch { Alert.alert('Notifications', 'Impossible pour le moment, réessaie plus tard.'); }
+          }}
         />
         <ToggleRow
           label="Nouveaux ateliers"

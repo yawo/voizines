@@ -21,7 +21,21 @@
     "orientation": "portrait",
     "owner": "yawo",
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-maps",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#5B3A4E"
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Ajouter le rituel hebdomadaire à ton agenda."
+        }
+      ]
     ],
     "scheme": "voisines",
     "slug": "le-cercle-des-voisines",

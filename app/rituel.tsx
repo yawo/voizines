@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Alert, Image, StyleSheet, View } from 'react-native';
 import {
   Badge,
   Body,
@@ -12,6 +12,7 @@ import {
   SecondaryButton,
 } from '../components/ui';
 import { ritual } from '../data/mock';
+import { addRitualToCalendar } from '../lib/calendar';
 import { colors, radius } from '../constants/theme';
 
 export default function Rituel() {
@@ -48,6 +49,13 @@ export default function Rituel() {
           onPress={() => setRsvp('no')}
         />
         <Body muted>Sans justification. On sait comment sont les nuits.</Body>
+        <SecondaryButton
+          label="Ajouter à mon agenda"
+          onPress={async () => {
+            const r = await addRitualToCalendar().catch(() => 'error');
+            Alert.alert('Agenda', r === 'added' ? 'Rituel ajouté, rappel une heure avant.' : r === 'web' ? 'Disponible dans l\'application Android.' : 'Permission agenda refusée.');
+          }}
+        />
         <Card>
           <Body>Après la balade, on te demandera juste : tu as pu souffler ?</Body>
           <View style={styles.chips}>

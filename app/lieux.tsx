@@ -11,6 +11,7 @@ import {
   Screen,
 } from '../components/ui';
 import { places, Place } from '../data/enhancements';
+import { PlacesMap } from '../components/PlacesMap';
 import { colors, radius, spacing } from '../constants/theme';
 
 const categories = ['Tous', 'Café', 'Parc', 'Sortie bébé', 'Pratique', 'Courses'];
@@ -59,6 +60,7 @@ export default function Lieux() {
           ))}
         </View>
 
+        <PlacesMap places={visible} />
         {visible.map((place) => (
           <Card key={place.id}>
             <Badge label={`${place.category}, ${place.distanceBand}`} />
