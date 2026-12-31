@@ -1,7 +1,11 @@
 {
   "expo": {
     "android": {
-      "package": "fr.voisines.app"
+      "package": "fr.voisines.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#5B3A4E"
+      }
     },
     "backgroundColor": "#FFF8F0",
     "ios": {
@@ -24,7 +28,14 @@
     "userInterfaceStyle": "light",
     "version": "0.5.0",
     "web": {
-      "bundler": "metro"
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#5B3A4E"
     }
   }
 }
