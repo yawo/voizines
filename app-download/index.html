@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Télécharger l'application — Le Cercle des Voisines</title>
+<meta name="description" content="Installe l'application Le Cercle des Voisines sur ton téléphone Android." />
+<style>
+  :root{
+    --cream:#FFF8F0; --ink:#2B211C; --terra:#C96F4A; --terra-dark:#A8552F;
+    --plum:#5B3A4E; --sage-soft:#E4EEE6; --sand:#F3E4D3;
+    --line:#EBDCCB; --muted:#7A6A61; --white:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
+  h1,h2{font-family:Georgia,"Times New Roman",serif;color:var(--plum);line-height:1.15;margin:0 0 .4em}
+  h1{font-size:clamp(2rem,7vw,3rem)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .logo{font-family:Georgia,serif;font-weight:700;color:var(--plum);font-size:1.15rem;text-decoration:none}
+  .badge{display:inline-block;background:var(--sage-soft);color:var(--plum);
+    border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:700}
+  .hero{padding:24px 0 12px}
+  .lead{font-size:1.2rem}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:26px;margin:24px 0}
+  .cta{display:block;text-align:center;background:var(--terra);color:#fff;text-decoration:none;
+    font-weight:800;border-radius:999px;padding:16px 28px;min-height:56px;font-size:1.05rem}
+  .cta:hover{background:var(--terra-dark)}
+  .small{color:var(--muted);font-size:.95rem}
+  ol{padding-left:1.3em} li{margin:.6em 0}
+  footer{padding:24px 0 56px;color:var(--muted);font-size:.95rem}
+  a{color:var(--terra-dark)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="https://voizines.com">Le Cercle des Voisines</a>
+    <span class="badge">Version test</span>
+  </header>
+
+  <div class="hero">
+    <h1>L'application, sur ton téléphone</h1>
+    <p class="lead">6 à 8 mamans près de chez toi, au même stade, qui se voient chaque semaine et s'entraident pour de vrai.</p>
+  </div>
+
+  <div class="card">
+    <h2>Android</h2>
+    <p>La version test s'installe directement, sans passer par le Play Store.</p>
+    <p><a class="cta" href="https://expo.dev/accounts/yawo/projects/le-cercle-des-voisines/builds/f44d2b2a-c2bd-49cf-8faf-123a3e6ef82c">Télécharger l'application Android</a></p>
+    <ol>
+      <li>Touche le bouton ci-dessus, puis <strong>Install</strong> sur la page qui s'ouvre.</li>
+      <li>Si Android demande l'autorisation d'installer depuis le navigateur, accepte-la pour cette installation.</li>
+      <li>Ouvre <strong>Le Cercle des Voisines</strong> et connecte-toi avec le code reçu par email.</li>
+    </ol>
+    <p class="small">Version 0.5.0, en test dans une première commune. Le lien de téléchargement est renouvelé à chaque nouvelle version.</p>
+  </div>
+
+  <div class="card">
+    <h2>iPhone</h2>
+    <p>La version iPhone arrive bientôt. En attendant, laisse ton email sur <a href="https://voizines.com">voizines.com</a> et on te prévient dès qu'elle est prête.</p>
+  </div>
+
+  <footer>
+    <p>Des voisines, pas un énième groupe. — <a href="https://voizines.com">voizines.com</a></p>
+  </footer>
+</div>
+</body>
+</html>
