@@ -4,7 +4,8 @@ Repository: https://github.com/yawo/voizines
 
 Mobile prototype built from AGENTS.md. Screens run on mock data; the
 Supabase client is configured from public env vars. Email one-time-code
-auth is wired (`lib/auth.tsx`, `app/connexion.tsx`); circle data is not
+auth is wired (`lib/auth.tsx`, `app/connexion.tsx`) and member routes
+are protected; circle data is not
 wired yet. The hosted waitlist table exists (migration pushed
 31 Dec 2026, RLS insert-only for anon).
 Goal: put the 6 screens on a real phone, show them to real mothers, learn.
@@ -56,7 +57,11 @@ See AGENTS.md section 3. Do not add them before the concierge test passes.
 2. Copy `.env.example` to `.env`; it carries EXPO_PUBLIC_SUPABASE_URL and
    EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY (public values only). Never put
    the secret/service-role key in the app.
-3. Email-code auth is in; protect routes with Expo Router next.
+3. Email-code auth is in and member routes are protected
+   (`lib/routes.ts` + guard in `app/_layout.tsx`; onboarding,
+   connexion, attente and charte stay public). Admin screens
+   require auth only for now; an admin role check comes with
+   the profiles/admin slice.
 4. Replace `data/mock.ts` reads with Supabase queries, circle by circle.
 5. Manual circle matching first. No matching algorithm until 20 circles exist.
 

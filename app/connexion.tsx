@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { StyleSheet, TextInput } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   Badge,
   Body,
@@ -12,10 +12,15 @@ import {
 } from '../components/ui';
 import { colors, radius, spacing } from '../constants/theme';
 import { useAuth } from '../lib/auth';
+import { isProtectedRoute } from '../lib/routes';
 
 export default function Connexion() {
   const router = useRouter();
+  const { next } = useLocalSearchParams<{ next?: string }>();
   const { user, configured, sendCode, verifyCode, signOut } = useAuth();
+  // Only ever redirect back into the member area, never to arbitrary paths.
+  const destination =
+    next && isProtectedRoute(next.replace(/^\//, '')) ? next : '/cercle';
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [codeSent, setCodeSent] = useState(false);
@@ -47,7 +52,7 @@ export default function Connexion() {
     if (error) {
       setMessage('Ce code ne marche pas. Vérifie les 6 chiffres, ou renvoie un code.');
     } else {
-      router.replace('/cercle' as never);
+      router.replace(destination as never);
     }
   };
 
@@ -59,7 +64,7 @@ export default function Connexion() {
         <Body>Tu es connectée avec {user.email}.</Body>
         <PrimaryButton
           label="Aller à mon cercle"
-          onPress={() => router.replace('/cercle' as never)}
+          onPress={() => router.replace(destination as never)}
         />
         <SecondaryButton
           label="Se déconnecter"
