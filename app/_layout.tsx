@@ -45,7 +45,7 @@ function RouteGuard({ children }: { children: React.ReactNode }) {
 // Web only: direct use in the browser, with a clear path to install the
 // Android app. Update the build link when a new preview build ships.
 const ANDROID_INSTALL_URL =
-  'https://expo.dev/accounts/yawo/projects/le-cercle-des-voisines/builds/5c6dc3ca-fb8f-4924-88b4-89a78eaf96cf';
+  'https://expo.dev/accounts/yawo/projects/le-cercle-des-voisines/builds/992f3c09-ab16-4d2f-9da6-42576c1f896a';
 
 function InstallBanner() {
   const [visible, setVisible] = useState(true);
