@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, Linking, Platform, Pressable, Text, View } from 'react-native';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -42,6 +42,58 @@ function RouteGuard({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+// Web only: direct use in the browser, with a clear path to install the
+// Android app. Update the build link when a new preview build ships.
+const ANDROID_INSTALL_URL =
+  'https://expo.dev/accounts/yawo/projects/le-cercle-des-voisines/builds/f44d2b2a-c2bd-49cf-8faf-123a3e6ef82c';
+
+function InstallBanner() {
+  const [visible, setVisible] = useState(true);
+  if (Platform.OS !== 'web' || !visible) return null;
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        left: 16,
+        right: 16,
+        bottom: 16,
+        backgroundColor: colors.plum,
+        borderRadius: 20,
+        padding: 16,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+        zIndex: 10,
+      }}
+    >
+      <Text style={{ flex: 1, color: '#FFF8F0', fontSize: 15, lineHeight: 20 }}>
+        Tu utilises la version web. Installe l'application pour l'avoir sur ton téléphone.
+      </Text>
+      <Pressable
+        accessibilityRole="link"
+        onPress={() => Linking.openURL(ANDROID_INSTALL_URL)}
+        style={{
+          backgroundColor: colors.terracotta,
+          borderRadius: 999,
+          paddingHorizontal: 18,
+          minHeight: 48,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Text style={{ color: '#fff', fontWeight: '800', fontSize: 15 }}>Installer</Text>
+      </Pressable>
+      <Pressable
+        accessibilityLabel="Fermer"
+        onPress={() => setVisible(false)}
+        style={{ minWidth: 40, minHeight: 48, alignItems: 'center', justifyContent: 'center' }}
+      >
+        <Text style={{ color: '#FFF8F0', fontSize: 18 }}>×</Text>
+      </Pressable>
+    </View>
+  );
+}
+
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
@@ -54,6 +106,7 @@ export default function RootLayout() {
               contentStyle: { backgroundColor: colors.cream },
             }}
           />
+          <InstallBanner />
         </RouteGuard>
       </AuthProvider>
     </SafeAreaProvider>
