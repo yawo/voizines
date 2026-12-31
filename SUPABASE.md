@@ -2,10 +2,14 @@
 
 Project: yawo's Project, ref `mubjopaglsgfvobwylfp`, eu-west-1.
 Mode: hosted first, no Docker. Test slice: waitlist only.
-Status as of 31 Dec 2026: hosted project reachable, but the waitlist
-migration has NOT been pushed yet and `public.waitlist` does not exist
-there. Nothing below that touches the hosted project runs without the
-project owner's explicit OK.
+Status as of 31 Dec 2026: waitlist migration pushed via the dashboard
+SQL editor with the owner's OK; `public.waitlist` exists, RLS enabled,
+policy "public can join waitlist" allows anon INSERT only. The SQL
+editor route does not record CLI migration history; the migration SQL
+is idempotent, but record/repair it before any `db push`. Email
+one-time-code auth is wired in the app (`lib/auth.tsx`,
+`app/connexion.tsx`). Nothing below that touches the hosted project
+runs without the project owner's explicit OK.
 
 ## 1. Install and link, your terminal
 
@@ -111,6 +115,6 @@ https://supabase.com/dashboard/project/mubjopaglsgfvobwylfp/database/settings
 
 ## Next slice, after test passes
 
-Auth magic link, profiles, circles, admin role. Migrations from
+Profiles, circles, admin role (email-code auth already wired). Migrations from
 `supabase/schema.sql` and `supabase/admin.sql` split into ordered files,
 reviewed one by one. No Storage, Realtime or Edge Functions yet.

@@ -11,9 +11,11 @@ import {
 } from '../components/ui';
 import { ToggleRow } from '../components/enhancements';
 import { colors } from '../constants/theme';
+import { useAuth } from '../lib/auth';
 
 export default function Reglages() {
   const router = useRouter();
+  const { user, signOut } = useAuth();
   const [ritualReminder, setRitualReminder] = useState(true);
   const [helpAnswer, setHelpAnswer] = useState(true);
   const [atelierNews, setAtelierNews] = useState(false);
@@ -81,6 +83,31 @@ export default function Reglages() {
         >
           Aperçu : jeudi 10h, balade poussette devant la médiathèque.
         </Text>
+      </Card>
+
+      <Card>
+        <H2>Ton compte</H2>
+        {user ? (
+          <>
+            <Body muted>Connectée avec {user.email}.</Body>
+            <SecondaryButton
+              label="Se déconnecter"
+              onPress={async () => {
+                await signOut();
+              }}
+            />
+          </>
+        ) : (
+          <>
+            <Body muted>
+              Pas encore connectée. Un code par mail, sans mot de passe.
+            </Body>
+            <SecondaryButton
+              label="Se connecter"
+              onPress={() => router.push('/connexion' as never)}
+            />
+          </>
+        )}
       </Card>
 
       <Card>

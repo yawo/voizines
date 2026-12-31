@@ -3,9 +3,10 @@
 Repository: https://github.com/yawo/voizines
 
 Mobile prototype built from AGENTS.md. Screens run on mock data; the
-Supabase client is configured from public env vars, but auth and circle
-data are not wired yet, and the hosted waitlist table has not been
-created yet (migration is in `supabase/migrations/`, not pushed).
+Supabase client is configured from public env vars. Email one-time-code
+auth is wired (`lib/auth.tsx`, `app/connexion.tsx`); circle data is not
+wired yet. The hosted waitlist table exists (migration pushed
+31 Dec 2026, RLS insert-only for anon).
 Goal: put the 6 screens on a real phone, show them to real mothers, learn.
 
 ## Run it (5 minutes)
@@ -41,18 +42,21 @@ after bumping `expo`), not by floating on `latest`.
 
 ## What is deliberately NOT here
 
-No auth, no payments, no chat, no map, no baby tracking, no medical advice.
+No payments, no chat, no map, no baby tracking, no medical advice.
+(Auth was added 31 Dec 2026 at the owner's direction.)
 See AGENTS.md section 3. Do not add them before the concierge test passes.
 
 ## Phase 2, when validation passes
 
 1. The hosted Supabase project already exists (EU region). Apply schema
    changes as reviewed migrations, not by running `supabase/schema.sql`
-   wholesale; the waitlist migration is written but not pushed yet.
+   wholesale; the waitlist migration was pushed 31 Dec 2026 via the
+   dashboard SQL editor, so it is not recorded in the CLI migration
+   history yet (the SQL is idempotent; record/repair before `db push`).
 2. Copy `.env.example` to `.env`; it carries EXPO_PUBLIC_SUPABASE_URL and
    EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY (public values only). Never put
    the secret/service-role key in the app.
-3. Add magic-link auth and protect routes with Expo Router.
+3. Email-code auth is in; protect routes with Expo Router next.
 4. Replace `data/mock.ts` reads with Supabase queries, circle by circle.
 5. Manual circle matching first. No matching algorithm until 20 circles exist.
 
@@ -74,6 +78,6 @@ per week. Politeness is not demand.
 
 See SUPABASE.md. Waitlist migration written (RLS insert-only), landing
 configured with project URL and publishable key, Expo env template
-filled. As of 31 Dec 2026 the migration has NOT been pushed to the
-hosted project yet: `public.waitlist` does not exist there. Pushing it
-needs the project owner's explicit OK first.
+filled. On 31 Dec 2026 the migration was pushed to the hosted project
+with the owner's OK: `public.waitlist` exists, RLS enabled, anon may
+INSERT only, never read.

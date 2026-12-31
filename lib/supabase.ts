@@ -7,7 +7,7 @@ const anonKey =
   process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
   process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
-// Hosted test slice: waitlist first, auth and circles next.
+// Hosted slices: waitlist table live, email-code auth wired, circles next.
 // Never put the Supabase service role key in the mobile app.
 export const supabase =
   url && anonKey

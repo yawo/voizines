@@ -178,6 +178,12 @@ export default function Onboarding() {
       {step > 0 && (
         <SecondaryButton label="Retour" onPress={() => setStep(step - 1)} />
       )}
+      {step === 0 && (
+        <SecondaryButton
+          label="J’ai déjà un compte"
+          onPress={() => router.push('/connexion' as never)}
+        />
+      )}
     </Screen>
   );
 }
