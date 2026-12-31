@@ -6,6 +6,7 @@ import React, {
   useState,
 } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
+import * as Linking from 'expo-linking';
 import { supabase } from './supabase';
 
 // Email one-time code auth: no password to remember, works one-handed.
@@ -56,9 +57,38 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setLoading(false);
       }
     );
+    // Magic-link fallback: the email link opens voisines://connexion?code=…
+    // (PKCE) or with tokens in the hash. Exchange it for a session here so
+    // both the 6-digit code and the link land the user in the app.
+    const handleUrl = async (url: string | null) => {
+      if (!url || !supabase) return;
+      const parsed = Linking.parse(url);
+      const code = parsed.queryParams?.code;
+      if (typeof code === 'string') {
+        await supabase.auth.exchangeCodeForSession(code);
+        return;
+      }
+      const hash = url.split('#')[1];
+      if (hash) {
+        const params = new URLSearchParams(hash);
+        const accessToken = params.get('access_token');
+        const refreshToken = params.get('refresh_token');
+        if (accessToken && refreshToken) {
+          await supabase.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken,
+          });
+        }
+      }
+    };
+    Linking.getInitialURL().then(handleUrl);
+    const linkListener = Linking.addEventListener('url', ({ url }) => {
+      handleUrl(url);
+    });
     return () => {
       mounted = false;
       listener.subscription.unsubscribe();
+      linkListener.remove();
     };
   }, []);
 
@@ -72,7 +102,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (!supabase) return { error: 'Auth non configurée.' };
         const { error } = await supabase.auth.signInWithOtp({
           email: email.trim().toLowerCase(),
-          options: { shouldCreateUser: true },
+          options: {
+            shouldCreateUser: true,
+            emailRedirectTo: Linking.createURL('connexion'),
+          },
         });
         return { error: error ? error.message : null };
       },

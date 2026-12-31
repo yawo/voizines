@@ -99,8 +99,9 @@ export default function Connexion() {
       <Badge label="Ton compte" />
       <H1>Se connecter, sans mot de passe</H1>
       <Body>
-        On t’envoie un code à 6 chiffres par mail. Rien à retenir, rien à
-        inventer entre deux biberons.
+        On t’envoie un code à 6 chiffres par mail, avec un lien de
+        connexion en secours. Rien à retenir, rien à inventer entre deux
+        biberons.
       </Body>
 
       {!configured && (
