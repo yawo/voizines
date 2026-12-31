@@ -15,6 +15,12 @@ function RouteGuard({ children }: { children: React.ReactNode }) {
   const protectedRoute = isProtectedRoute(segment);
 
   useEffect(() => {
+    // Relaunch: a signed-in member goes straight to her circle,
+    // never back to the beginning of onboarding.
+    if (!loading && user && (!segment || segment === 'index' || segment === 'connexion')) {
+      router.replace('/cercle' as never);
+      return;
+    }
     if (!loading && !user && protectedRoute) {
       router.replace({
         pathname: '/connexion',
