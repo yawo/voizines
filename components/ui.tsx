@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { colors, fonts, radius, spacing } from '../constants/theme';
+import { colors, fonts, radius, shadow, spacing } from '../constants/theme';
 
 export function Screen({ children }: { children: React.ReactNode }) {
   return (
@@ -174,8 +174,9 @@ const styles = StyleSheet.create({
   scroll: { padding: spacing.lg, paddingBottom: spacing.xl, gap: spacing.md },
   h1: {
     fontFamily: fonts.serif,
-    fontSize: 34,
-    lineHeight: 40,
+    fontSize: 36,
+    lineHeight: 42,
+    letterSpacing: -0.5,
     color: colors.plum,
   },
   h2: {
@@ -184,25 +185,27 @@ const styles = StyleSheet.create({
     lineHeight: 30,
     color: colors.plum,
   },
-  body: { fontSize: 16, lineHeight: 23, color: colors.ink },
+  body: { fontFamily: fonts.sans, fontSize: 16, lineHeight: 24, color: colors.ink },
   muted: { color: colors.muted },
   card: {
     backgroundColor: colors.white,
     borderRadius: radius.card,
     borderWidth: 1,
     borderColor: colors.line,
-    padding: spacing.md,
+    padding: spacing.lg,
     gap: spacing.sm,
+    ...shadow,
   },
   primary: {
-    backgroundColor: colors.terracotta,
+    backgroundColor: colors.plum,
     borderRadius: radius.pill,
-    minHeight: 56,
+    minHeight: 58,
+    ...shadow,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.lg,
   },
-  primaryText: { color: colors.white, fontSize: 17, fontWeight: '700' },
+  primaryText: { color: colors.white, fontFamily: fonts.sansBold, fontSize: 17, letterSpacing: 0.2 },
   secondary: {
     borderRadius: radius.pill,
     minHeight: 52,
@@ -213,7 +216,7 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     backgroundColor: colors.white,
   },
-  secondaryText: { color: colors.plum, fontSize: 16, fontWeight: '600' },
+  secondaryText: { color: colors.plum, fontFamily: fonts.sansSemiBold, fontSize: 16 },
   pressed: { opacity: 0.85 },
   chip: {
     borderRadius: radius.pill,

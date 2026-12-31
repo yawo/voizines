@@ -35,7 +35,8 @@
         {
           "calendarPermission": "Ajouter le rituel hebdomadaire à ton agenda."
         }
-      ]
+      ],
+      "expo-font"
     ],
     "scheme": "voisines",
     "slug": "le-cercle-des-voisines",

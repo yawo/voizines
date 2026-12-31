@@ -5,6 +5,8 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { colors } from '../constants/theme';
 import { AuthProvider, useAuth } from '../lib/auth';
+import { useFonts, Fraunces_400Regular, Fraunces_600SemiBold } from '@expo-google-fonts/fraunces';
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { isProtectedRoute } from '../lib/routes';
 
 function RouteGuard({ children }: { children: React.ReactNode }) {
@@ -101,6 +103,8 @@ function InstallBanner() {
 }
 
 export default function RootLayout() {
+  const [fontsLoaded] = useFonts({ Fraunces_400Regular, Fraunces_600SemiBold, Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold });
+  if (!fontsLoaded) return <View style={{ flex: 1, backgroundColor: colors.plum }} />;
   return (
     <SafeAreaProvider>
       <AuthProvider>
