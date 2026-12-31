@@ -19,7 +19,7 @@ export default function Attente() {
   const invite = async () => {
     await Share.share({
       message:
-        'Je rejoins un petit cercle de mamans du quartier, balade poussette chaque semaine et entraide entre voisines. Il manque encore 3 mamans pour former le nôtre, tu viens ?',
+        'Je rejoins un petit cercle de mamans du quartier, balade poussette chaque semaine et entraide entre voisines. Il manque encore 3 mamans pour former le nôtre, tu viens ? https://voizines.com/?source=invite-voisine',
     });
   };
 
@@ -46,6 +46,11 @@ export default function Attente() {
         <Body>3. Vous vous rencontrez en vrai. L’entraide démarre après.</Body>
       </Card>
 
+      <Card>
+        <H2>Tu connais tout le quartier ?</H2>
+        <Body>Les cercles naissent grâce à une maman qui accueille. Hôte fondatrice : tu choisis le rituel, on forme le cercle autour de toi, priorité ateliers.</Body>
+        <SecondaryButton label="Je veux accueillir un cercle" onPress={() => Share.share({ message: 'Je me propose pour accueillir un cercle de mamans du quartier avec Le Cercle des Voisines. https://voizines.com/?source=hote-fondatrice' })} />
+      </Card>
       <PrimaryButton label="Inviter une voisine" onPress={invite} />
       <Body muted>
         Une maman croisée à la PMI, à la pharmacie ou au parc vaut mieux que

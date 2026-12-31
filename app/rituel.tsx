@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Image, StyleSheet, View } from 'react-native';
+import { Alert, Image, Share, StyleSheet, View } from 'react-native';
 import {
   Badge,
   Body,
@@ -56,6 +56,16 @@ export default function Rituel() {
             Alert.alert('Agenda', r === 'added' ? 'Rituel ajouté, rappel une heure avant.' : r === 'web' ? 'Disponible dans l\'application Android.' : 'Permission agenda refusée.');
           }}
         />
+        {felt && (
+          <Card>
+            <Body>On a marché, on a soufflé.</Body>
+            <Body muted>Le Cercle des Voisines, des voisines, pas un énième groupe.</Body>
+            <SecondaryButton
+              label="Partager ce moment"
+              onPress={() => Share.share({ message: 'On a marché, on a soufflé. Je rejoins un petit cercle de mamans du quartier, balade poussette chaque semaine. https://voizines.com/?source=rituel' })}
+            />
+          </Card>
+        )}
         <Card>
           <Body>Après la balade, on te demandera juste : tu as pu souffler ?</Body>
           <View style={styles.chips}>

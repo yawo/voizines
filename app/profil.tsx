@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Share, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
   Avatar,
@@ -86,6 +86,12 @@ export default function Profil() {
           </Body>
         </View>
       </View>
+      <Card>
+        <H2>Merci reçus</H2>
+        <Body>« Merci pour la soupe, tu m'as sauvée mardi. »</Body>
+        <Body muted>La gratitude est notre monnaie. Elle se partage, sans classement, sans likes.</Body>
+        <SecondaryButton label="Partager un merci" onPress={() => Share.share({ message: 'Merci pour la soupe, tu m\'as sauvée mardi. Le Cercle des Voisines, des voisines, pas un énième groupe. https://voizines.com/?source=merci' })} />
+      </Card>
       <Badge
         label={
           profile.verification_status === 'verified'
