@@ -1,0 +1,11 @@
+name: Publish OTA update
+on:
+  push:
+    branches: ['main']
+jobs:
+  publish_update:
+    name: Publish update to preview
+    type: update
+    params:
+      channel: preview
+      message: ${{ github.commit_message }}
