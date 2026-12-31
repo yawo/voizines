@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Le Cercle des Voisines, des mamans près de chez toi</title>
+<meta name="description" content="6 à 8 mamans près de chez toi, au même stade, qui se voient chaque semaine et s'entraident pour de vrai. Première commune en test." />
+<style>
+  :root{
+    --cream:#FFF8F0; --ink:#2B211C; --terra:#C96F4A; --terra-dark:#A8552F;
+    --plum:#5B3A4E; --sage:#8FA998; --sage-soft:#E4EEE6; --sand:#F3E4D3;
+    --line:#EBDCCB; --muted:#7A6A61; --white:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--plum);line-height:1.15;margin:0 0 .4em}
+  h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+  h2{font-size:clamp(1.6rem,5vw,2.3rem)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  header{padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .logo{font-family:Georgia,serif;font-weight:700;color:var(--plum);font-size:1.15rem}
+  .badge{display:inline-block;background:var(--sage-soft);color:var(--plum);
+    border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:700}
+  .hero{display:grid;gap:28px;padding:24px 0 48px;align-items:center}
+  @media(min-width:820px){.hero{grid-template-columns:1.05fr .95fr}}
+  .hero img{width:100%;height:auto;border-radius:24px;display:block}
+  .lead{font-size:1.2rem}
+  .cta{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;
+    font-weight:800;border-radius:999px;padding:16px 28px;min-height:56px}
+  .cta:hover{background:var(--terra-dark)}
+  .small{color:var(--muted);font-size:.95rem}
+  section{padding:44px 0}
+  .cards{display:grid;gap:16px}
+  @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .num{width:40px;height:40px;border-radius:50%;background:var(--sand);color:var(--plum);
+    display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:12px}
+  .split{display:grid;gap:28px;align-items:center}
+  @media(min-width:820px){.split{grid-template-columns:1fr 1fr}}
+  .split img{width:100%;border-radius:24px;display:block}
+  ul{padding-left:1.2em} li{margin:.45em 0}
+  details{background:var(--white);border:1px solid var(--line);border-radius:16px;
+    padding:16px 20px;margin:10px 0}
+  summary{font-weight:800;color:var(--plum);cursor:pointer}
+  form{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:26px}
+  label{display:block;font-weight:700;margin:18px 0 6px}
+  input,select{width:100%;min-height:54px;border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;font-size:1rem;background:var(--cream);color:var(--ink)}
+  .consent{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+  .consent input{width:24px;height:24px;min-height:24px;margin-top:2px;flex:none}
+  button{width:100%;background:var(--terra);color:#fff;border:0;border-radius:999px;
+    min-height:58px;font-size:1.05rem;font-weight:800;cursor:pointer;margin-top:22px}
+  button:disabled{opacity:.6;cursor:wait}
+  .error{color:var(--terra-dark);font-weight:700}
+  .success{background:var(--sage-soft);border-radius:16px;padding:18px;margin-top:18px}
+  footer{padding:36px 0 56px;color:var(--muted);font-size:.95rem}
+  .not{background:var(--sand);border-radius:24px;padding:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Le Cercle des Voisines</div>
+    <span class="badge">Première commune en test, 30 places</span>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Des voisines, pas un énième groupe.</h1>
+      <p class="lead">6 à 8 mamans près de chez toi, au même stade, qui se voient chaque semaine et s'entraident pour de vrai.</p>
+      <p>Une balade poussette le jeudi. Un repas en trop déposé à ta porte. Quelqu'un qui comprend les nuits, à 8 minutes à pied.</p>
+      <p><a class="cta" href="#inscription">Je veux mon cercle</a></p>
+      <p class="small">Gratuit pendant le test. 2 minutes. Aucune photo de ton bébé demandée.</p>
+    </div>
+    <img src="assets/cercle.jpg" alt="Mamans avec poussettes qui discutent dans une rue de quartier" />
+  </div>
+
+  <section>
+    <h2>Comment ça marche</h2>
+    <div class="cards">
+      <div class="card"><div class="num">1</div><h3>Tu t'inscris</h3>
+        <p>Prénom, quartier, âge de ton bébé. On vérifie chaque maman à la main, via la PMI, une pharmacie, un café partenaire ou un court échange.</p></div>
+      <div class="card"><div class="num">2</div><h3>On forme ton cercle</h3>
+        <p>6 à 8 mamans à moins de 15 minutes à pied, bébés du même âge. Jamais un cercle au hasard pour aller plus vite.</p></div>
+      <div class="card"><div class="num">3</div><h3>Vous vous voyez chaque semaine</h3>
+        <p>Un rituel simple, balade ou café, une hôtesse qui accueille. L'entraide démarre après la première rencontre, entre voisines connues.</p></div>
+    </div>
+  </section>
+
+  <section class="split">
+    <img src="assets/cafe.jpg" alt="Mamans et bébés autour d'une table de café" />
+    <div>
+      <h2>Pour qui ?</h2>
+      <ul>
+        <li>Tu as un bébé de 0 à 18 mois, ou tu l'attends</li>
+        <li>Ta famille n'est pas à côté, ou pas assez</li>
+        <li>Tu connais les journées entières sans parler à un adulte</li>
+        <li>Tu veux des copines de quartier, pas 300 messages par jour</li>
+      </ul>
+      <p class="small">Maman solo, en couple, en congé, reprise du travail : le cercle est fait pour la vraie vie, sans jugement sur l'allaitement, le sommeil ou tes choix.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="not">
+      <h2>Ce que ce n'est pas</h2>
+      <p>Pas un forum national. Pas une appli de suivi de bébé. Pas des conseils médicaux. Pas une garde d'enfant par des inconnues. Juste un petit cercle de voisines, en vrai, chaque semaine.</p>
+    </div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>Confiance et données</h2>
+      <ul>
+        <li>Jamais ton adresse exacte, juste ton quartier et un temps de marche</li>
+        <li>Jamais le nom ni la photo de ton bébé</li>
+        <li>Ce qui se dit dans le cercle reste dans le cercle</li>
+        <li>Pause ou départ en un message, sans justification</li>
+      </ul>
+    </div>
+    <img src="assets/repas.jpg" alt="Une voisine apporte un repas à une jeune maman" />
+  </section>
+
+  <section id="inscription" class="split">
+    <div>
+      <h2>Rejoindre la liste</h2>
+      <p>On forme les cercles par quartier et par âge de bébé. Tu recevras une réponse sous 7 jours, même si ton cercle n'est pas encore complet. Un message honnête vaut mieux qu'un silence.</p>
+      <p class="small">Tu as reçu un code d'invitation à la PMI, à la pharmacie ou dans un café ? Ajoute-le, ça accélère la vérification.</p>
+    </div>
+    <form id="waitlist-form" novalidate>
+      <label for="firstName">Ton prénom</label>
+      <input id="firstName" name="firstName" autocomplete="given-name" required />
+      <label for="neighbourhood">Ton quartier</label>
+      <select id="neighbourhood" name="neighbourhood" required>
+        <option value="">Choisis ton quartier</option>
+        <option>Centre</option><option>Gare</option><option>Parc</option>
+        <option>Autre quartier de la commune</option>
+      </select>
+      <label for="babyAgeBand">Ton bébé a</label>
+      <select id="babyAgeBand" name="babyAgeBand" required>
+        <option value="">Choisis une tranche d'âge</option>
+        <option value="expecting">J'attends un bébé</option>
+        <option value="0-3">0 à 3 mois</option>
+        <option value="4-6">4 à 6 mois</option>
+        <option value="7-12">7 à 12 mois</option>
+        <option value="13-18">13 à 18 mois</option>
+      </select>
+      <label for="contact">Ton mobile ou ton email</label>
+      <input id="contact" name="contact" autocomplete="email" required />
+      <label for="source">Comment tu nous as connues ?</label>
+      <select id="source" name="source">
+        <option value="landing">Cette page</option>
+        <option value="pmi">PMI</option>
+        <option value="pharmacie">Pharmacie</option>
+        <option value="cafe">Café du quartier</option>
+        <option value="sage-femme">Sage-femme</option>
+        <option value="instagram">Instagram</option>
+        <option value="voisine">Une voisine m'en a parlé</option>
+      </select>
+      <label for="invitationCode">Code d'invitation, si tu en as un</label>
+      <input id="invitationCode" name="invitationCode" autocomplete="off" />
+      <label class="consent">
+        <input type="checkbox" id="consent" required />
+        <span>J'accepte d'être recontactée pour la formation de mon cercle. Mes données ne sont ni vendues ni partagées, et je peux demander leur suppression à tout moment.</span>
+      </label>
+      <p class="error" id="form-error" role="alert"></p>
+      <button type="submit" id="submit-button">Je veux mon cercle</button>
+      <div class="success" id="form-success" hidden>
+        <strong>Tu es sur la liste.</strong>
+        <p>On forme ton cercle par quartier et par âge de bébé, à la main. Réponse sous 7 jours, promis, même si ce n'est pas encore complet.</p>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Questions fréquentes</h2>
+    <details><summary>C'est gratuit ?</summary>
+      <p>Oui pendant le test. Ensuite, l'idée est un abonnement doux autour de 7,99 € par mois, pause ou arrêt sans justification. Les ateliers du quartier sont en plus, jamais obligatoires.</p></details>
+    <details><summary>Et si mon cercle n'est pas encore formé ?</summary>
+      <p>Tu restes sur la liste, on te tient au courant. Inviter une voisine croisée à la PMI ou au parc est le moyen le plus rapide de compléter un cercle.</p></details>
+    <details><summary>Je peux venir avec un bébé qui pleure, qui tète, qui dort sur moi ?</summary>
+      <p>Évidemment. C'est même le principe. Arrive quand tu peux, pars quand tu dois.</p></details>
+    <details><summary>Qui vérifie les mamans ?</summary>
+      <p>Nous, à la main, au début. Code d'invitation d'un partenaire de confiance ou court échange. C'est ce qui rend le cercle sûr.</p></details>
+    <details><summary>Vous gardez quelles données ?</summary>
+      <p>Prénom, quartier, tranche d'âge de ton bébé et ton contact. Jamais ton adresse, jamais le nom de ton bébé. Suppression sur simple demande.</p></details>
+  </section>
+
+  <footer>
+    Le Cercle des Voisines, test local en cours. Pour la santé de ton bébé ou la tienne, ta sage-femme, la PMI et ton médecin restent tes interlocuteurs.
+  </footer>
+</div>
+
+<script>
+  // Phase 2 config: fill these two values from your Supabase project settings.
+  // The anon key is designed to be public. Never put the service role key here.
+  const SUPABASE_URL = "https://mubjopaglsgfvobwylfp.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YozbN3268J-yJIFktv4P9Q_-MaOM2ut";
+
+  const params = new URLSearchParams(window.location.search);
+  const sourceParam = params.get("source");
+  const codeParam = params.get("code");
+  if (sourceParam) document.getElementById("source").value = sourceParam;
+  if (codeParam) document.getElementById("invitationCode").value = codeParam;
+
+  const form = document.getElementById("waitlist-form");
+  const errorBox = document.getElementById("form-error");
+  const successBox = document.getElementById("form-success");
+  const button = document.getElementById("submit-button");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    errorBox.textContent = "";
+    const payload = {
+      first_name: document.getElementById("firstName").value.trim(),
+      neighbourhood: document.getElementById("neighbourhood").value,
+      baby_age_band: document.getElementById("babyAgeBand").value,
+      contact: document.getElementById("contact").value.trim(),
+      source: document.getElementById("source").value,
+      invitation_code: document.getElementById("invitationCode").value.trim() || null,
+      consent_at: new Date().toISOString(),
+      status: "waiting",
+      verified: false
+    };
+    if (!payload.first_name || !payload.neighbourhood || !payload.baby_age_band || !payload.contact) {
+      errorBox.textContent = "Il manque une info. Prénom, quartier, âge de bébé et contact suffisent.";
+      return;
+    }
+    if (!document.getElementById("consent").checked) {
+      errorBox.textContent = "Coche la case pour qu'on puisse te recontacter.";
+      return;
+    }
+    button.disabled = true;
+    button.textContent = "On t'inscrit...";
+    try {
+      if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+        const response = await fetch(SUPABASE_URL + "/rest/v1/waitlist", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error("insert failed");
+      } else {
+        // Demo mode: stored only in this browser until Supabase is configured.
+        const existing = JSON.parse(localStorage.getItem("voisines-waitlist") || "[]");
+        existing.push(payload);
+        localStorage.setItem("voisines-waitlist", JSON.stringify(existing));
+        console.warn("Demo mode: signup saved in localStorage only. Configure Supabase in landing/index.html.");
+      }
+      form.querySelectorAll("input,select,button").forEach((el) => { el.disabled = true; });
+      successBox.hidden = false;
+      successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (error) {
+      errorBox.textContent = "Oups, l'inscription n'est pas passée. Réessaie dans un instant.";
+      button.disabled = false;
+      button.textContent = "Je veux mon cercle";
+    }
+  });
+</script>
+</body>
+</html>

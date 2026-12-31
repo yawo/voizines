@@ -1,0 +1,32 @@
+# Le Cercle des Voisines, Supabase project config.
+# Hosted project ref: mubjopaglsgfvobwylfp (yawo's Project, eu-west-1 pooler)
+# This file describes local stack defaults and auth settings.
+# It does not deploy anything by itself: use supabase db push for migrations
+# and supabase config push for hosted auth settings, after review.
+
+project_id = "le-cercle-des-voisines"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "http://localhost:8081"
+additional_redirect_urls = ["voisines://", "exp://"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false

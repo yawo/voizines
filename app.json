@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "android": {
+      "package": "fr.voisines.app"
+    },
+    "backgroundColor": "#FFF8F0",
+    "ios": {
+      "bundleIdentifier": "fr.voisines.app",
+      "supportsTablet": false
+    },
+    "extra": {
+      "eas": {
+        "projectId": "36590d8b-b5f5-41d8-8436-aa99d8ce4454"
+      }
+    },
+    "name": "Le Cercle des Voisines",
+    "orientation": "portrait",
+    "owner": "yawo",
+    "plugins": [
+      "expo-router"
+    ],
+    "scheme": "voisines",
+    "slug": "le-cercle-des-voisines",
+    "userInterfaceStyle": "light",
+    "version": "0.5.0",
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
