@@ -8,7 +8,11 @@ policy "public can join waitlist" allows anon INSERT only. The SQL
 editor route does not record CLI migration history; the migration SQL
 is idempotent, but record/repair it before any `db push`. Email
 one-time-code auth is wired in the app (`lib/auth.tsx`,
-`app/connexion.tsx`). Nothing below that touches the hosted project
+`app/connexion.tsx`). Profiles migration
+(`20261231190000_profiles.sql`) also pushed 31 Dec 2026 via SQL
+editor: own-profile RLS only, users cannot set verification_status
+(column privileges). Both tables must stay exposed in Integrations >
+Data API settings or app/landing writes fail. Nothing below that touches the hosted project
 runs without the project owner's explicit OK.
 
 ## 1. Install and link, your terminal

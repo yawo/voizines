@@ -13,6 +13,12 @@ import {
 import { colors, radius, spacing } from '../constants/theme';
 import { useAuth } from '../lib/auth';
 import { isProtectedRoute } from '../lib/routes';
+import {
+  clearProfileDraft,
+  loadProfileDraft,
+  upsertOwnProfile,
+} from '../lib/profile';
+import { supabase } from '../lib/supabase';
 
 export default function Connexion() {
   const router = useRouter();
@@ -52,6 +58,15 @@ export default function Connexion() {
     if (error) {
       setMessage('Ce code ne marche pas. Vérifie les 6 chiffres, ou renvoie un code.');
     } else {
+      // Save onboarding answers collected before login, if any.
+      const draft = await loadProfileDraft();
+      if (draft && supabase) {
+        const { data } = await supabase.auth.getUser();
+        if (data.user) {
+          const saved = await upsertOwnProfile(data.user.id, draft);
+          if (!saved.error) await clearProfileDraft();
+        }
+      }
       router.replace(destination as never);
     }
   };

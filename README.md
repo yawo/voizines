@@ -4,8 +4,10 @@ Repository: https://github.com/yawo/voizines
 
 Mobile prototype built from AGENTS.md. Screens run on mock data; the
 Supabase client is configured from public env vars. Email one-time-code
-auth is wired (`lib/auth.tsx`, `app/connexion.tsx`) and member routes
-are protected; circle data is not
+auth is wired (`lib/auth.tsx`, `app/connexion.tsx`), member routes
+are protected, profiles are live (onboarding saves the real profile,
+`app/profil.tsx` reads it) and the waitlist form writes to the live
+table (`app/liste.tsx`, landing); circle data is not
 wired yet. The hosted waitlist table exists (migration pushed
 31 Dec 2026, RLS insert-only for anon).
 Goal: put the 6 screens on a real phone, show them to real mothers, learn.

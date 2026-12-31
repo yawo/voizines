@@ -52,6 +52,10 @@ export default function Attente() {
         dix inscriptions au hasard.
       </Body>
       <SecondaryButton
+        label="Rejoindre la liste d’attente"
+        onPress={() => router.push('/liste' as never)}
+      />
+      <SecondaryButton
         label="Voir un cercle déjà formé, démo"
         onPress={() => router.replace('/cercle' as never)}
       />

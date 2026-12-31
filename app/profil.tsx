@@ -1,5 +1,5 @@
-import React from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
   Avatar,
@@ -13,67 +13,119 @@ import {
   Screen,
   SecondaryButton,
 } from '../components/ui';
-import { members } from '../data/mock';
 import { spacing } from '../constants/theme';
+import { useAuth } from '../lib/auth';
+import {
+  AGE_BAND_LABELS,
+  fetchOwnProfile,
+  type Profile,
+} from '../lib/profile';
 
 export default function Profil() {
   const router = useRouter();
-  const member = members[1];
+  const { user } = useAuth();
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    if (!user) {
+      setLoaded(true);
+      return;
+    }
+    fetchOwnProfile(user.id)
+      .then((data) => {
+        if (mounted) setProfile(data);
+      })
+      .catch(() => {
+        if (mounted) setProfile(null);
+      })
+      .finally(() => {
+        if (mounted) setLoaded(true);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [user]);
+
+  if (loaded && !profile) {
+    return (
+      <Screen>
+        <SecondaryButton label="Retour au cercle" onPress={() => router.back()} />
+        <H1>Ton profil</H1>
+        <Body>
+          On n’a pas encore ton prénom, ton quartier et l’âge de ton bébé.
+          Deux minutes, et ton cercle peut se former.
+        </Body>
+        <PrimaryButton
+          label="Compléter mon profil"
+          onPress={() => router.replace('/' as never)}
+        />
+      </Screen>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <Screen>
+        <Body muted>On charge ton profil…</Body>
+      </Screen>
+    );
+  }
 
   return (
     <Screen>
       <SecondaryButton label="Retour au cercle" onPress={() => router.back()} />
       <View style={styles.header}>
-        <Avatar name={member.firstName} index={1} />
+        <Avatar name={profile.first_name} index={1} />
         <View>
-          <H1>{member.firstName}</H1>
+          <H1>{profile.first_name}</H1>
           <Body muted>
-            Quartier Centre, {member.distanceBand} à pied, bébé{' '}
-            {member.babyAgeBand}
+            Quartier {profile.neighbourhood},{' '}
+            {AGE_BAND_LABELS[profile.baby_age_band].toLowerCase()}
           </Body>
         </View>
       </View>
-      <Badge label="Maman vérifiée" />
+      <Badge
+        label={
+          profile.verification_status === 'verified'
+            ? 'Maman vérifiée'
+            : 'Vérification en cours'
+        }
+      />
 
-      <H2>Ce qui lui ferait du bien</H2>
-      <View style={styles.chips}>
-        {member.needs.map((need) => (
-          <Chip key={need} label={need} />
-        ))}
-      </View>
+      {profile.needs.length > 0 && (
+        <>
+          <H2>Ce qui te ferait du bien</H2>
+          <View style={styles.chips}>
+            {profile.needs.map((need) => (
+              <Chip key={need} label={need} />
+            ))}
+          </View>
+        </>
+      )}
 
-      <H2>Ce qu’elle peut offrir</H2>
-      <View style={styles.chips}>
-        {member.offers.map((offer) => (
-          <Chip key={offer} label={offer} />
-        ))}
-      </View>
+      {profile.offers.length > 0 && (
+        <>
+          <H2>Ce que tu peux offrir</H2>
+          <View style={styles.chips}>
+            {profile.offers.map((offer) => (
+              <Chip key={offer} label={offer} />
+            ))}
+          </View>
+        </>
+      )}
 
       <Card>
-        <Body>{member.thanksCount} mercis reçus dans le cercle</Body>
-        {member.lastThanks && <Body muted>“{member.lastThanks}”</Body>}
+        <Body muted>
+          Juste ton prénom, ton quartier et la tranche d’âge de ton bébé.
+          Jamais ton adresse, jamais le nom de ton bébé.
+        </Body>
       </Card>
 
-      <PrimaryButton
-        label="Proposer une balade"
-        onPress={() =>
-          Alert.alert('Proposition envoyée', 'Nadia pourra accepter ou non, sans pression.')
-        }
-      />
       <SecondaryButton
-        label="Signaler"
-        onPress={() =>
-          Alert.alert(
-            'Signaler',
-            'Notre équipe lit chaque signalement sous 24h. Ton identité n’est pas partagée.'
-          )
-        }
-      />
-      <SecondaryButton
-        label="Bloquer"
-        onPress={() =>
-          Alert.alert('Bloquer Nadia ?', 'Elle ne verra plus tes publications.')
-        }
+        label="Réglages"
+        onPress={() => router.push('/reglages' as never)}
       />
     </Screen>
   );

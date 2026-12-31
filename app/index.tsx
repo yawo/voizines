@@ -12,6 +12,12 @@ import {
   SecondaryButton,
 } from '../components/ui';
 import { colors, radius, spacing } from '../constants/theme';
+import { useAuth } from '../lib/auth';
+import {
+  ageBandFromOnboarding,
+  saveProfileDraft,
+  upsertOwnProfile,
+} from '../lib/profile';
 
 const steps = [
   { key: 'welcome', title: 'Des voisines, pas un énième groupe.' },
@@ -44,6 +50,7 @@ const options: Record<string, string[]> = {
 
 export default function Onboarding() {
   const router = useRouter();
+  const { user } = useAuth();
   const [step, setStep] = useState(0);
   const [firstName, setFirstName] = useState('');
   const [selected, setSelected] = useState<Record<string, string[]>>({});
@@ -62,9 +69,26 @@ export default function Onboarding() {
     });
   };
 
-  const next = () => {
+  const next = async () => {
     if (step === steps.length - 1) {
-      router.replace('/cercle' as never);
+      const draft = {
+        first_name: firstName.trim() || 'Voisine',
+        neighbourhood: selected.area?.[0] ?? 'Centre',
+        baby_age_band: ageBandFromOnboarding(selected.age?.[0]),
+        needs: selected.needs ?? [],
+        offers: selected.offers ?? [],
+      };
+      if (user) {
+        await upsertOwnProfile(user.id, draft);
+        router.replace('/cercle' as never);
+      } else {
+        // Answers stay on this phone until login, then save as profile.
+        await saveProfileDraft(draft);
+        router.replace({
+          pathname: '/connexion',
+          params: { next: '/cercle' },
+        } as never);
+      }
       return;
     }
     setStep(step + 1);
@@ -177,6 +201,12 @@ export default function Onboarding() {
       />
       {step > 0 && (
         <SecondaryButton label="Retour" onPress={() => setStep(step - 1)} />
+      )}
+      {step === 0 && (
+        <SecondaryButton
+          label="Rejoindre la liste d’attente"
+          onPress={() => router.push('/liste' as never)}
+        />
       )}
       {step === 0 && (
         <SecondaryButton
