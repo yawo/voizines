@@ -14,6 +14,7 @@ import {
 import { ritual } from '../data/mock';
 import { addRitualToCalendar } from '../lib/calendar';
 import { colors, radius } from '../constants/theme';
+import CreateEvent from '../components/CreateEvent';
 
 export default function Rituel() {
   const [rsvp, setRsvp] = useState<string | null>(null);
@@ -80,6 +81,7 @@ export default function Rituel() {
           </View>
           {felt && <Body muted>Merci. C’est notre mesure la plus importante.</Body>}
         </Card>
+        <CreateEvent kind="rituel" />
       </Screen>
       <BottomNav active="rituel" />
     </View>

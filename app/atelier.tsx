@@ -12,6 +12,7 @@ import {
 } from '../components/ui';
 import { atelier } from '../data/mock';
 import { colors, radius } from '../constants/theme';
+import CreateEvent from '../components/CreateEvent';
 
 export default function Atelier() {
   const [booked, setBooked] = useState(false);
@@ -62,6 +63,7 @@ export default function Atelier() {
             onPress={() => setMember(true)}
           />
         </Card>
+        <CreateEvent kind="atelier" />
       </Screen>
       <BottomNav active="atelier" />
     </View>
