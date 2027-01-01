@@ -17,7 +17,15 @@ export const colors = {
 export const radius = { card: 24, pill: 999, small: 14 };
 export const spacing = { xs: 6, sm: 10, md: 16, lg: 24, xl: 36 };
 
-export const fonts = {
+import { Platform } from 'react-native';
+export const fonts = Platform.OS === 'web' ? {
+  serif: 'Fraunces, Georgia, serif',
+  serifRegular: 'Fraunces, Georgia, serif',
+  sans: 'Inter, system-ui, sans-serif',
+  sansMedium: 'Inter, system-ui, sans-serif',
+  sansSemiBold: 'Inter, system-ui, sans-serif',
+  sansBold: 'Inter, system-ui, sans-serif',
+} : {
   serif: 'Fraunces_600SemiBold',
   serifRegular: 'Fraunces_400Regular',
   sans: 'Inter_400Regular',

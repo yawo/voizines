@@ -105,6 +105,13 @@ function InstallBanner() {
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({ Fraunces_400Regular, Fraunces_600SemiBold, Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold });
   const [fontTimeout, setFontTimeout] = useState(false);
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap';
+    document.head.appendChild(link);
+  }, []);
   useEffect(() => { const t = setTimeout(() => setFontTimeout(true), 1500); return () => clearTimeout(t); }, []);
   // Never a blank screen: render on load, error, or timeout (system font fallback).
   if (!fontsLoaded && !fontError && !fontTimeout) return <View style={{ flex: 1, backgroundColor: colors.plum }} />;
