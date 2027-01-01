@@ -3,9 +3,15 @@ on:
   push:
     branches: ['main']
 jobs:
-  publish_update:
+  publish_preview:
     name: Publish update to preview
     type: update
     params:
       channel: preview
+      message: ${{ github.commit_message }}
+  publish_production:
+    name: Publish update to production
+    type: update
+    params:
+      channel: production
       message: ${{ github.commit_message }}
