@@ -103,8 +103,11 @@ function InstallBanner() {
 }
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({ Fraunces_400Regular, Fraunces_600SemiBold, Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold });
-  if (!fontsLoaded) return <View style={{ flex: 1, backgroundColor: colors.plum }} />;
+  const [fontsLoaded, fontError] = useFonts({ Fraunces_400Regular, Fraunces_600SemiBold, Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold });
+  const [fontTimeout, setFontTimeout] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setFontTimeout(true), 1500); return () => clearTimeout(t); }, []);
+  // Never a blank screen: render on load, error, or timeout (system font fallback).
+  if (!fontsLoaded && !fontError && !fontTimeout) return <View style={{ flex: 1, backgroundColor: colors.plum }} />;
   return (
     <SafeAreaProvider>
       <AuthProvider>
