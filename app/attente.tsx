@@ -2,24 +2,23 @@ import React from 'react';
 import { Share } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
-  Badge,
-  Body,
-  Card,
-  H1,
-  H2,
-  PrimaryButton,
-  Screen,
-  SecondaryButton,
+  Badge, Body, Card, H1, H2,
+  PrimaryButton, Screen, SecondaryButton,
 } from '../components/ui';
+import { CircleGate, LoadingOrError, useMyCircle } from '../components/backend-ui';
 import { ProgressBar } from '../components/enhancements';
+import { useAuth } from '../lib/auth';
 
 export default function Attente() {
   const router = useRouter();
+  const { user } = useAuth();
+  const { loading, circle, members, error, reload } = useMyCircle();
 
   const invite = async () => {
     await Share.share({
-      message:
-        'Je rejoins un petit cercle de mamans du quartier, balade poussette chaque semaine et entraide entre voisines. Il manque encore 3 mamans pour former le nôtre, tu viens ? https://voizines.com/?source=invite-voisine',
+      message: circle
+        ? `Je forme un petit cercle de mamans du quartier avec Le Cercle des Voisines. Rejoins-nous avec le code ${circle.invite_code} sur https://voizines.com/?source=invite-voisine`
+        : 'Je rejoins un petit cercle de mamans du quartier, balade poussette chaque semaine et entraide entre voisines. Tu viens ? https://voizines.com/?source=invite-voisine',
     });
   };
 
@@ -28,16 +27,29 @@ export default function Attente() {
       <Badge label="Cercle en formation" />
       <H1>Ton cercle se forme</H1>
       <Body>
-        Il manque encore 3 mamans près de chez toi, avec des bébés du même
-        âge. On ne te mettra jamais dans un cercle au hasard pour aller plus
-        vite.
+        On ne te mettra jamais dans un cercle au hasard pour aller plus vite.
+        Un cercle complet, c’est 6 à 8 mamans près de chez toi.
       </Body>
-      <Card>
-        <ProgressBar value={4} total={7} />
-        <Body muted>
-          Quartier Centre, bébés de 4 à 9 mois, rituel envisagé le jeudi 10h.
-        </Body>
-      </Card>
+
+      {user && <LoadingOrError loading={loading} error={error} onRetry={reload} />}
+      {user && !loading && !error && !circle && <CircleGate onDone={reload} />}
+
+      {circle && (
+        <Card>
+          <ProgressBar value={Math.min(members.length, 8)} total={8} />
+          <Body muted>
+            {circle.name}, {circle.neighbourhood}.{' '}
+            {members.length >= 6
+              ? 'Ton cercle est complet, beau travail.'
+              : `Il manque encore ${6 - members.length} maman${6 - members.length > 1 ? 's' : ''} pour atteindre 6.`}{' '}
+            Code d’invitation : {circle.invite_code}
+          </Body>
+          <SecondaryButton
+            label="Voir mon cercle"
+            onPress={() => router.replace('/cercle' as never)}
+          />
+        </Card>
+      )}
 
       <Card>
         <H2>Ce qui se passe ensuite</H2>
@@ -48,9 +60,22 @@ export default function Attente() {
 
       <Card>
         <H2>Tu connais tout le quartier ?</H2>
-        <Body>Les cercles naissent grâce à une maman qui accueille. Hôte fondatrice : tu choisis le rituel, on forme le cercle autour de toi, priorité ateliers.</Body>
-        <SecondaryButton label="Je veux accueillir un cercle" onPress={() => Share.share({ message: 'Je me propose pour accueillir un cercle de mamans du quartier avec Le Cercle des Voisines. https://voizines.com/?source=hote-fondatrice' })} />
+        <Body>
+          Les cercles naissent grâce à une maman qui accueille. Hôte
+          fondatrice : tu choisis le rituel, on forme le cercle autour de toi,
+          priorité ateliers.
+        </Body>
+        <SecondaryButton
+          label="Je veux accueillir un cercle"
+          onPress={() =>
+            Share.share({
+              message:
+                'Je me propose pour accueillir un cercle de mamans du quartier avec Le Cercle des Voisines. https://voizines.com/?source=hote-fondatrice',
+            })
+          }
+        />
       </Card>
+
       <PrimaryButton label="Inviter une voisine" onPress={invite} />
       <Body muted>
         Une maman croisée à la PMI, à la pharmacie ou au parc vaut mieux que
@@ -59,10 +84,6 @@ export default function Attente() {
       <SecondaryButton
         label="Rejoindre la liste d’attente"
         onPress={() => router.push('/liste' as never)}
-      />
-      <SecondaryButton
-        label="Voir un cercle déjà formé, démo"
-        onPress={() => router.replace('/cercle' as never)}
       />
     </Screen>
   );

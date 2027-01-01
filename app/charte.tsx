@@ -9,7 +9,13 @@ import {
   Screen,
   SecondaryButton,
 } from '../components/ui';
-import { charterRules } from '../data/enhancements';
+const charterRules = [
+  { title: 'Bienveillance, toujours', body: 'Pas de jugement sur l’allaitement, le sommeil, la reprise du travail ou la façon de faire. On partage, on ne corrige pas.' },
+  { title: 'Ce qui se dit ici reste ici', body: 'Les confidences du cercle ne sortent pas du cercle. Pas de captures d’écran, pas de récits à l’extérieur.' },
+  { title: 'Pas de conseils médicaux', body: 'On peut raconter son expérience, jamais diagnostiquer. Pour la santé, on oriente vers une sage-femme, la PMI ou un médecin.' },
+  { title: 'Zéro pression', body: 'Ne pas venir, ne pas répondre, mettre en pause : tout est OK, sans justification.' },
+  { title: 'Entraide entre connues', body: 'On aide des voisines déjà rencontrées au rituel. Pas de garde d’enfant via l’app.' },
+];
 
 export default function Charte() {
   const router = useRouter();

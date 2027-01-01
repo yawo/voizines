@@ -1,97 +1,84 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Badge, Body, Card, H1, H2, Screen } from '../components/ui';
 import { AdminNav, MetricRow } from '../components/admin-ui';
-import { aggregate, useAdmin } from '../lib/admin-store';
-import { thresholds } from '../data/admin';
+import { fetchAdminStats, type AdminStats } from '../lib/backend';
+
+// Validation thresholds from AGENTS.md §10 — targets, not measured data.
+const THRESHOLDS = { showUpRate: 60, repeatRate: 50, helpPerCircle: 3, soufflerRate: 30, payIntentRate: 20 };
+
+function show(value: number | null | undefined): string {
+  return value === null || value === undefined ? 'non accessible' : String(value);
+}
 
 export default function AdminMetriques() {
-  const { circles } = useAdmin();
-  const stats = aggregate(circles);
+  const [stats, setStats] = useState<AdminStats | null>(null);
 
-  const criteria = [
-    {
-      label: 'Venue au rituel',
-      valueLabel: `${stats.showUpRate}%`,
-      pct: stats.showUpRate,
-      targetLabel: `Continuer si plus de ${thresholds.showUpRate}% des oui viennent vraiment`,
-      pass: stats.showUpRate > thresholds.showUpRate,
-    },
-    {
-      label: 'Retour en semaine 2',
-      valueLabel: `${stats.repeatRate}%`,
-      pct: stats.repeatRate,
-      targetLabel: `Continuer si plus de ${thresholds.repeatRate}% reviennent`,
-      pass: stats.repeatRate > thresholds.repeatRate,
-    },
-    {
-      label: 'Entraides par cercle et par semaine',
-      valueLabel: `${stats.helpPerCircle}`,
-      pct: (stats.helpPerCircle / thresholds.helpPerCircle) * 100,
-      targetLabel: `Continuer si au moins ${thresholds.helpPerCircle} entraides abouties`,
-      pass: stats.helpPerCircle >= thresholds.helpPerCircle,
-    },
-    {
-      label: 'Tu as pu souffler, oui',
-      valueLabel: `${stats.soufflerRate}%`,
-      pct: stats.soufflerRate,
-      targetLabel: `Continuer si au moins ${thresholds.soufflerRate}% répondent oui`,
-      pass: stats.soufflerRate >= thresholds.soufflerRate,
-    },
-    {
-      label: 'Intention de payer',
-      valueLabel: `${stats.payIntentRate}%`,
-      pct: stats.payIntentRate,
-      targetLabel: `Continuer si au moins ${thresholds.payIntentRate}% paieraient 7,99 € ou un atelier`,
-      pass: stats.payIntentRate >= thresholds.payIntentRate,
-    },
-  ];
+  useEffect(() => {
+    fetchAdminStats().then(setStats).catch(() => setStats(null));
+  }, []);
 
-  const passed = criteria.filter((c) => c.pass).length;
-  const verdict =
-    passed >= 4
-      ? 'Signal fort : brancher Supabase et ouvrir le deuxième territoire.'
-      : passed >= 2
-        ? 'Signal mixte : corriger le rituel et l’hôtesse avant de recruter plus.'
-        : 'Signal faible : pivoter ou arrêter. La politesse n’est pas de la demande.';
+  const helpPerCircle =
+    stats && stats.helpOpen !== null && stats.circles
+      ? Math.round((stats.helpOpen / stats.circles) * 10) / 10
+      : null;
 
   return (
     <Screen>
       <Badge label="Admin concierge" />
       <H1>Métriques de validation</H1>
       <Body muted>
-        {stats.activeCircles} cercle(s) actif(s) mesuré(s). Décision après 4
-        semaines de concierge, pas avant, pas sur des impressions.
+        Décision après 4 semaines de concierge, pas avant, pas sur des
+        impressions. Ici, uniquement des comptes réels de la base.
       </Body>
       <AdminNav active="metriques" />
 
       <Card>
-        <H2>
-          {passed} critère(s) sur {criteria.length}
-        </H2>
-        <Body>{verdict}</Body>
+        <H2>Comptes réels</H2>
+        <Body>Cercles visibles : {show(stats?.circles)}</Body>
+        <Body>Membres : {show(stats?.members)}</Body>
+        <Body>Rituels : {show(stats?.rituals)} · « je viens » : {show(stats?.rsvpYes)}</Body>
+        <Body>Ateliers : {show(stats?.ateliers)}</Body>
+        <Body>Entraides ouvertes : {show(stats?.helpOpen)}</Body>
+        <Body>Merci envoyés : {show(stats?.thanks)}</Body>
       </Card>
 
       <Card>
-        {criteria.map((criterion) => (
-          <MetricRow key={criterion.label} {...criterion} />
-        ))}
-      </Card>
-
-      <Card>
-        <H2>Par cercle</H2>
-        {circles.map((circle) => (
-          <Body key={circle.id}>
-            {circle.name} : venue{' '}
-            {circle.rsvpYes
-              ? `${Math.round((circle.showedUp / circle.rsvpYes) * 100)}%`
-              : 'non mesurée'}
-            , entraides {circle.helpExchanges}, souffler{' '}
-            {circle.soufflerTotal
-              ? `${Math.round((circle.soufflerYes / circle.soufflerTotal) * 100)}%`
-              : 'non mesuré'}
-            .
-          </Body>
-        ))}
+        <H2>Objectifs à atteindre (AGENTS.md)</H2>
+        <MetricRow
+          label="Venue au rituel"
+          valueLabel="à mesurer sur le terrain"
+          pct={0}
+          targetLabel={`Continuer si plus de ${THRESHOLDS.showUpRate}% des oui viennent vraiment`}
+          pass={false}
+        />
+        <MetricRow
+          label="Retour en semaine 2"
+          valueLabel="à mesurer sur le terrain"
+          pct={0}
+          targetLabel={`Continuer si plus de ${THRESHOLDS.repeatRate}% reviennent`}
+          pass={false}
+        />
+        <MetricRow
+          label="Entraides ouvertes par cercle"
+          valueLabel={helpPerCircle === null ? 'non accessible' : String(helpPerCircle)}
+          pct={helpPerCircle === null ? 0 : (helpPerCircle / THRESHOLDS.helpPerCircle) * 100}
+          targetLabel={`Continuer si au moins ${THRESHOLDS.helpPerCircle} entraides abouties par cercle et par semaine`}
+          pass={helpPerCircle !== null && helpPerCircle >= THRESHOLDS.helpPerCircle}
+        />
+        <MetricRow
+          label="Tu as pu souffler, oui"
+          valueLabel="réponses dans les rituels"
+          pct={0}
+          targetLabel={`Continuer si au moins ${THRESHOLDS.soufflerRate}% répondent oui`}
+          pass={false}
+        />
+        <MetricRow
+          label="Intention de payer"
+          valueLabel="à tester en concierge"
+          pct={0}
+          targetLabel={`Continuer si au moins ${THRESHOLDS.payIntentRate}% paieraient 7,99 € ou un atelier`}
+          pass={false}
+        />
       </Card>
 
       <Body muted>

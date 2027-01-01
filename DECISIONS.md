@@ -31,3 +31,16 @@ no baby tracking, no medical advice.
 - Test slice is the real waitlist, not a throwaway todos table.
 - Publishable key in apikey header only, never Authorization Bearer.
 - Anon insert grant plus RLS policy, no select grant, no select policy.
+
+## 2027-01-01 Real backend, mocks removed
+
+- Migration `20270101210000_real_features.sql`: circles, members, rituals,
+  RSVPs, ateliers, bookings, help posts/responses, thanks, reports, blocks.
+  Membership-scoped RLS; join only by invite code (RPC); no fake circle —
+  no-circle users create or join, honest empty states everywhere.
+- All user/admin screens read Supabase via `lib/backend.ts`; mock data files
+  and local-only event storage deleted. Lieux lists real ritual/atelier
+  meeting places only. Admin shows real counts or "non accessible" (waitlist
+  stays unreadable from the app by design).
+- Atelier booking is reservation only, payment on site, until willingness
+  to pay is proven. Membership 7,99 € remains an intent test.

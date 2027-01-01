@@ -1,10 +1,15 @@
 import React from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { AppleMaps, GoogleMaps } from 'expo-maps';
-import type { Place } from '../data/enhancements';
 import { radius } from '../constants/theme';
 
-/** Partner places only — never pins on members' homes (AGENTS.md §3). */
+export type Place = {
+  id: string;
+  name: string;
+  coordinates?: { latitude: number; longitude: number };
+};
+
+/** Partner/public places only — never pins on members' homes (AGENTS.md §3). */
 export function PlacesMap({ places }: { places: Place[] }) {
   const markers = places
     .filter((p) => p.coordinates)

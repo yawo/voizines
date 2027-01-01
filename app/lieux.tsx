@@ -1,44 +1,74 @@
-import React, { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Alert, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import {
-  Badge,
-  Body,
-  BottomNav,
-  Card,
-  Chip,
-  H1,
-  PrimaryButton,
-  Screen,
+  Badge, Body, BottomNav, Card, H1,
+  PrimaryButton, Screen, SecondaryButton,
 } from '../components/ui';
-import { places, Place } from '../data/enhancements';
-import { PlacesMap } from '../components/PlacesMap';
-import { colors, radius, spacing } from '../constants/theme';
+import {
+  CircleGate, Field, LoadingOrError, showError, useMyCircle,
+} from '../components/backend-ui';
+import { createHelpPost, fetchAteliers, fetchRituals } from '../lib/backend';
 
-const categories = ['Tous', 'Café', 'Parc', 'Sortie bébé', 'Pratique', 'Courses'];
+type RealPlace = { id: string; name: string; source: string; by: string };
 
 export default function Lieux() {
-  const [category, setCategory] = useState('Tous');
-  const [items, setItems] = useState<Place[]>(places);
+  const router = useRouter();
+  const { loading, circle, error, reload, nameOf } = useMyCircle();
+  const [places, setPlaces] = useState<RealPlace[]>([]);
   const [draft, setDraft] = useState('');
-  const visible =
-    category === 'Tous' ? items : items.filter((p) => p.category === category);
 
-  const suggest = () => {
-    if (!draft.trim()) return;
-    setItems([
-      {
-        id: `local-${Date.now()}`,
-        name: draft.trim(),
-        category: 'Café',
-        distanceBand: 'près de chez toi',
-        tags: ['À vérifier par le cercle'],
-        recommendedBy: 'Léa',
-        note: 'Suggestion en attente de validation par une autre maman.',
-      },
-      ...items,
-    ]);
-    setDraft('');
-    setCategory('Tous');
+  useEffect(() => {
+    if (!circle) return;
+    (async () => {
+      try {
+        const [rituals, ateliers] = await Promise.all([
+          fetchRituals(circle.id),
+          fetchAteliers(circle.id),
+        ]);
+        const seen = new Map<string, RealPlace>();
+        for (const r of rituals) {
+          const key = r.meeting_point.toLowerCase();
+          if (!seen.has(key)) {
+            seen.set(key, {
+              id: `rituel-${r.id}`, name: r.meeting_point,
+              source: `Rituel : ${r.title}, ${r.when_label}`,
+              by: nameOf(r.created_by),
+            });
+          }
+        }
+        for (const a of ateliers) {
+          const key = a.place.toLowerCase();
+          if (!seen.has(key)) {
+            seen.set(key, {
+              id: `atelier-${a.id}`, name: a.place,
+              source: `Atelier : ${a.title}, ${a.when_label}`,
+              by: nameOf(a.created_by),
+            });
+          }
+        }
+        setPlaces([...seen.values()]);
+      } catch {
+        setPlaces([]);
+      }
+    })();
+  }, [circle, nameOf]);
+
+  const suggest = async () => {
+    if (!circle || !draft.trim()) return;
+    try {
+      await createHelpPost({
+        circleId: circle.id,
+        kind: 'offer',
+        category: 'Bon plan du quartier',
+        body: draft.trim(),
+      });
+      setDraft('');
+      Alert.alert(
+        'Partagé',
+        'Ton bon plan est dans l’entraide de ton cercle pour 48h.'
+      );
+    } catch (e) { showError(e); }
   };
 
   return (
@@ -46,62 +76,52 @@ export default function Lieux() {
       <Screen>
         <H1>Bon plans du quartier</H1>
         <Body muted>
-          Testés par ton cercle, pas par un algorithme. Table à langer,
-          poussette, allaitement bienvenu : l’info qui compte vraiment.
+          Les lieux réels où ton cercle se retrouve, pas des adresses
+          inventées. Jamais de pin sur la maison d’une maman.
         </Body>
-        <View style={styles.chips}>
-          {categories.map((item) => (
-            <Chip
-              key={item}
-              label={item}
-              selected={category === item}
-              onPress={() => setCategory(item)}
-            />
-          ))}
-        </View>
+        <LoadingOrError loading={loading} error={error} onRetry={reload} />
+        {!loading && !error && !circle && <CircleGate onDone={reload} />}
+        {circle && (
+          <>
+            {places.length === 0 ? (
+              <Card>
+                <Body>
+                  Aucun lieu pour l’instant. Crée un premier rituel ou un
+                  atelier : son lieu de rendez-vous apparaîtra ici.
+                </Body>
+                <PrimaryButton
+                  label="Créer un rituel"
+                  onPress={() => router.push('/rituel' as never)}
+                />
+              </Card>
+            ) : (
+              places.map((place) => (
+                <Card key={place.id}>
+                  <Badge label="Lieu du cercle" />
+                  <Body>{place.name}</Body>
+                  <Body muted>{place.source}</Body>
+                  <Body muted>Proposé par {place.by}</Body>
+                </Card>
+              ))
+            )}
 
-        <PlacesMap places={visible} />
-        {visible.map((place) => (
-          <Card key={place.id}>
-            <Badge label={`${place.category}, ${place.distanceBand}`} />
-            <Body>{place.name}</Body>
-            <View style={styles.chips}>
-              {place.tags.map((tag) => (
-                <Chip key={tag} label={tag} />
-              ))}
-            </View>
-            <Body muted>{place.note}</Body>
-            <Body muted>Recommandé par {place.recommendedBy}</Body>
-          </Card>
-        ))}
-
-        <Card>
-          <Body>Un lieu qui t’a sauvée ? Partage-le au cercle.</Body>
-          <TextInput
-            value={draft}
-            onChangeText={setDraft}
-            placeholder="Nom du lieu"
-            placeholderTextColor={colors.muted}
-            style={styles.input}
-          />
-          <PrimaryButton label="Proposer ce lieu" onPress={suggest} />
-        </Card>
+            <Card>
+              <Body>Un lieu qui t’a sauvée ? Partage-le au cercle.</Body>
+              <Field
+                value={draft}
+                onChangeText={setDraft}
+                placeholder="Ex. Café des Tilleuls, table à langer, poussette OK"
+              />
+              <PrimaryButton label="Partager ce bon plan" onPress={suggest} />
+              <SecondaryButton
+                label="Voir l’entraide"
+                onPress={() => router.push('/entraide' as never)}
+              />
+            </Card>
+          </>
+        )}
       </Screen>
       <BottomNav active="lieux" />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  input: {
-    backgroundColor: colors.cream,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: radius.small,
-    minHeight: 52,
-    paddingHorizontal: spacing.md,
-    fontSize: 16,
-    color: colors.ink,
-  },
-});

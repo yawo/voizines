@@ -1,101 +1,65 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Badge, Body, Card, H1, H2, Screen, SecondaryButton } from '../components/ui';
-import { AdminNav, MetricRow } from '../components/admin-ui';
+import { AdminNav } from '../components/admin-ui';
 import { Shortcut } from '../components/enhancements';
-import { aggregate, useAdmin } from '../lib/admin-store';
-import { thresholds } from '../data/admin';
 import { spacing } from '../constants/theme';
+import { fetchAdminStats, type AdminStats } from '../lib/backend';
+
+function show(value: number | null): string {
+  return value === null ? 'non accessible' : String(value);
+}
 
 export default function Admin() {
   const router = useRouter();
-  const { candidates, circles } = useAdmin();
-  const stats = aggregate(circles);
-  const unverified = candidates.filter((c) => !c.verified);
-  const waitingLong = candidates.filter((c) => c.waitingDays >= 14);
-  const atRisk = circles.filter(
-    (c) => c.rsvpYes > 0 && (c.showedUp / c.rsvpYes) * 100 < thresholds.showUpRate
-  );
+  const [stats, setStats] = useState<AdminStats | null>(null);
+
+  useEffect(() => {
+    fetchAdminStats().then(setStats).catch(() => setStats(null));
+  }, []);
 
   return (
     <Screen>
-      <Badge label="Admin concierge, démo" />
+      <Badge label="Admin concierge" />
       <H1>Ton cockpit de validation</H1>
       <Body muted>
-        Former les cercles à la main, suivre la venue réelle, décider avec les
-        chiffres. En production, cet écran est réservé à ton compte admin.
+        Chiffres réels de la base, limités à ce que ton compte a le droit de
+        lire. La liste d’attente n’est pas lisible depuis l’app : elle se
+        consulte dans Supabase.
       </Body>
       <AdminNav active="admin" />
 
       <View style={styles.grid}>
         <Shortcut
-          title={`${candidates.length} en attente`}
-          subtitle={`${unverified.length} à vérifier, ${waitingLong.length} depuis 14 jours ou plus`}
+          title={`${show(stats?.waitlist ?? null)} en attente`}
+          subtitle="Liste d’attente : lecture réservée à Supabase"
           onPress={() => router.push('/admin-attente' as never)}
         />
         <Shortcut
-          title={`${circles.length} cercles`}
-          subtitle={`${stats.activeCircles} actifs, ${atRisk.length} à risque`}
+          title={`${show(stats?.circles ?? null)} cercle(s) visible(s)`}
+          subtitle={`${show(stats?.members ?? null)} membre(s) au total`}
           onPress={() => router.push('/admin-cercles' as never)}
         />
       </View>
 
       <Card>
-        <H2>Signaux de la semaine</H2>
-        <MetricRow
-          label="Venue au rituel"
-          valueLabel={`${stats.showUpRate}%`}
-          pct={stats.showUpRate}
-          targetLabel={`Objectif : plus de ${thresholds.showUpRate}% des oui`}
-          pass={stats.showUpRate > thresholds.showUpRate}
-        />
-        <MetricRow
-          label="Tu as pu souffler ?"
-          valueLabel={`${stats.soufflerRate}% de oui`}
-          pct={stats.soufflerRate}
-          targetLabel={`Objectif : au moins ${thresholds.soufflerRate}%`}
-          pass={stats.soufflerRate >= thresholds.soufflerRate}
-        />
-        <MetricRow
-          label="Entraides par cercle"
-          valueLabel={`${stats.helpPerCircle} / semaine`}
-          pct={(stats.helpPerCircle / thresholds.helpPerCircle) * 100}
-          targetLabel={`Objectif : au moins ${thresholds.helpPerCircle}`}
-          pass={stats.helpPerCircle >= thresholds.helpPerCircle}
-        />
+        <H2>Activité réelle</H2>
+        <Body>Rituels créés : {show(stats?.rituals ?? null)}</Body>
+        <Body>Réponses « je viens » : {show(stats?.rsvpYes ?? null)}</Body>
+        <Body>Ateliers créés : {show(stats?.ateliers ?? null)}</Body>
+        <Body>Entraides ouvertes : {show(stats?.helpOpen ?? null)}</Body>
+        <Body>Merci envoyés : {show(stats?.thanks ?? null)}</Body>
+        <Body>Profils lisibles par ton compte : {show(stats?.profiles ?? null)}</Body>
       </Card>
-
-      {(unverified.length > 0 || atRisk.length > 0 || waitingLong.length > 0) && (
-        <Card>
-          <H2>À traiter</H2>
-          {unverified.map((c) => (
-            <Body key={c.id}>
-              Vérifier {c.firstName}, {c.neighbourhood}, via {c.source}.
-            </Body>
-          ))}
-          {atRisk.map((c) => (
-            <Body key={c.id}>
-              {c.name} : venue faible. Appeler l’hôtesse {c.hostName} avant de
-              recruter plus.
-            </Body>
-          ))}
-          {waitingLong.map((c) => (
-            <Body key={c.id}>
-              {c.firstName} attend depuis {c.waitingDays} jours. Un message
-              honnête vaut mieux qu’un silence.
-            </Body>
-          ))}
-        </Card>
-      )}
 
       <SecondaryButton
         label="Retour à l’app maman"
         onPress={() => router.replace('/cercle' as never)}
       />
       <Body muted>
-        Démo locale : les données vivent dans l’app et repartent à zéro au
-        redémarrage. Phase 2 : Supabase, rôle admin, journal d’actions.
+        Aucun chiffre inventé : « non accessible » veut dire que la sécurité
+        de la base bloque cette lecture pour ton compte.
       </Body>
     </Screen>
   );
